@@ -106,7 +106,7 @@ button:active{transform:scale(.95)}
 	  ⚠️ DADA, tomar party invitation-er opekkhay achhi! Pet ready, plate ready, sudhu tomar green signal baki! 😂
 	</div>
 <div class="p-from">— ❤️ Your Crazy Crew ❤️🥳</div>
-<button class="p-close" id="reloadSurprise" type="button">🔄 Replay Surprise</button>
+<button class="p-close" id="reloadSurprise" type="button"> 🎁 Send Birthday Love</button>
 </div>
 </div>
 <div id="gate">
@@ -225,7 +225,31 @@ sl(311,300,3.15,.4,.4,'sawtooth',750);sl(293,282,3.6,.4,.4,'sawtooth',750);sl(27
 function flowers(){$('fin').className='on';$('fin').querySelector('.bq').innerHTML=bouq();tone(784,0,.6,.15);tone(988,.25,.6,.15);tone(1319,.5,1,.15);music();
 for(var i=0;i<46;i++){var m=i%7,t=m<2?0:m<4?1:m<5?2:3,z=t==3?16+R()*10:34+R()*26,s=document.createElement('div');s.className='fw';s.innerHTML=fl(t,z);s.firstChild.style.animationDelay='-'+R()*3+'s';s.style.cssText='left:'+R()*94+'vw;animation-duration:'+(6+R()*6)+'s;animation-delay:'+R()*5+'s;--dx:'+(R()*140-70)+'px;--r:'+(R()*120-60)+'deg';s.onanimationend=function(){this.remove()};document.body.appendChild(s)}}
 function flowersOld(){$('fin').className='on';tone(784,0,.6,.15);tone(988,.25,.6,.15);tone(1319,.5,1,.15);var e=['🌸','🌺','🌼','🌹','💐','🌷','🏵️'];for(var i=0;i<60;i++){var s=document.createElement('div');s.className='fw';s.textContent=e[i%7];s.style.cssText='left:'+R()*96+'vw;font-size:'+(20+R()*26)+'px;animation-duration:'+(5+R()*6)+'s;animation-delay:'+R()*5+'s;--dx:'+(R()*120-60)+'px;--r:'+(R()*540-270)+'deg';s.onanimationend=function(){this.remove()};document.body.appendChild(s)}}
-$('reloadSurprise').onclick=function(){window.location.reload()};
+function sendBirthdayWish() {
+    const phone = "918084412732";
+
+    const message =
+        "\u{1F389} *HAPPY BIRTHDAY, SUBRATA!* \u{1F382}\u{1F973}\n\n" +
+        "\u{2764}\u{FE0F} Wishing you loads of happiness, good health, success and endless smiles!\n\n" +
+        "\u{1F381} May your life be filled with laughter, exciting adventures and unforgettable memories.\n\n" +
+        "\u{1F60E} Keep smiling, keep rocking and keep spreading happiness!\n\n" +
+        "\u{1F38A} Have an amazing birthday and a fantastic year ahead!\n\n" +
+        "\u{1F973} *PARTY HARD, ENJOY BIG!* \u{1F389}\u{1F382}";
+
+    const whatsappURL =
+        "https://api.whatsapp.com/send?phone=" +
+        phone +
+        "&text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
+$('reloadSurprise').onclick = function() {
+    sendBirthdayWish();
+    setTimeout(function() {
+        window.location.reload();
+    }, 1000);
+};
 $('fin').onclick=function(){this.className='';$('prank').className='on';funny();boom(W/2,H*.35,90)};$('fin').querySelector('.fin-close').onclick=function(e){e.stopPropagation();$('fin').className='';$('prank').className='on';funny();boom(W/2,H*.35,90)};
 var started=0;
 $('gate').onclick=function(){if(started)return;started=1;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
